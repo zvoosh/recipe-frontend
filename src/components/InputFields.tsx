@@ -26,7 +26,7 @@ const InputTextField = ({
         type="text"
         name={inputName}
         placeholder={`${placeholder}...`}
-        className="min-w-[250px] border-1 border-gray-300 rounded-sm py-2 px-2"
+        className="min-w-[200px] border-1 border-gray-300 rounded-sm py-2 px-2"
       />
     </div>
   );
@@ -57,7 +57,7 @@ const InputPasswordField = ({
         type="password"
         name={inputName}
         placeholder={`${placeholder}...`}
-        className="min-w-[250px] border-1 border-gray-300 rounded-sm py-2 px-2"
+        className="min-w-[200px] border-1 border-gray-300 rounded-sm py-2 px-2"
         autoComplete="new-password"
       />
     </div>
@@ -86,7 +86,7 @@ const InputNumberField = ({
         type="number"
         name={inputName}
         placeholder={`${placeholder}...`}
-        className="min-w-[250px] border-1 border-gray-300 rounded-sm py-2 px-2"
+        className="min-w-[200px] border-1 border-gray-300 rounded-sm py-2 px-2"
       />
     </div>
   );
