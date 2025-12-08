@@ -87,7 +87,7 @@ export const useRecipeMutation = () => {
   });
 };
 
-export const useDeleteStoreMutation = () => {
+export const useDeleteRecipeMutation = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
@@ -95,7 +95,7 @@ export const useDeleteStoreMutation = () => {
     },
     onSuccess: (id) => {
       if (id) {
-        queryClient.invalidateQueries({ queryKey: ["stores"] });
+        queryClient.invalidateQueries({ queryKey: ["recipes"] });
         alert(`Successfully deleted recipe`);
       }
     },

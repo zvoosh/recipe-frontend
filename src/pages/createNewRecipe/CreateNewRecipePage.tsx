@@ -6,6 +6,7 @@ import {
 } from "../../components";
 import { useRecipeMutation } from "../../api/query";
 import type { TRecipe } from "../../types";
+import { useNavigate } from "react-router-dom";
 
 interface LoginFormData {
   title: string;
@@ -33,8 +34,10 @@ export default function CreateNewRecipePage() {
   const [ingredients, setIngredients] = useState([""]);
   const [instructions, setInstructions] = useState([""]);
 
+  const navigate = useNavigate();
+
   const user = sessionStorage.getItem("user");
-  const parsedUser = user ? JSON.parse(user) : null
+  const parsedUser = user ? JSON.parse(user) : null;
   const userId = parsedUser.userData.uid;
 
   const { mutate: createRecipe } = useRecipeMutation();
@@ -102,7 +105,7 @@ export default function CreateNewRecipePage() {
       !imageFile
     ) {
       alert("Please fill out all fields.");
-      console.log("formdata", formData, instructions, ingredients, imageFile)
+      console.log("formdata", formData, instructions, ingredients, imageFile);
       return false;
     }
     const cleanedIngredients = ingredients.filter((ing) => ing.trim() !== "");
@@ -111,10 +114,12 @@ export default function CreateNewRecipePage() {
       ...formData,
       instructions: cleanedInstructions,
       ingredients: cleanedIngredients,
-      userId: userId
+      userId: userId,
     };
 
-    createRecipe({object: fixedArray, imageFile});
+    createRecipe({ object: fixedArray, imageFile });
+    
+    navigate('/my-recipe')
   };
 
   return (
