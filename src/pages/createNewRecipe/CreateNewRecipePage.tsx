@@ -4,10 +4,40 @@ import {
   InputNumberField,
   InputTextField,
 } from "../../components";
+import { useRecipeMutation } from "../../api/query";
+import type { TRecipe } from "../../types";
+
+interface LoginFormData {
+  title: string;
+  time: string;
+  servings: string;
+  privacy: string;
+  calories: string;
+  protein: string;
+  carb: string;
+  contains: string;
+}
 
 export default function CreateNewRecipePage() {
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [formData, setFormData] = useState<LoginFormData>({
+    title: "",
+    time: "",
+    servings: "",
+    privacy: "",
+    calories: "",
+    protein: "",
+    carb: "",
+    contains: "",
+  });
   const [ingredients, setIngredients] = useState([""]);
   const [instructions, setInstructions] = useState([""]);
+
+  const user = sessionStorage.getItem("user");
+  const parsedUser = user ? JSON.parse(user) : null
+  const userId = parsedUser.userData.uid;
+
+  const { mutate: createRecipe } = useRecipeMutation();
 
   const handleAddIngredient = () => {
     setIngredients([...ingredients, ""]);
@@ -46,11 +76,45 @@ export default function CreateNewRecipePage() {
     setInstructions(updated);
   };
 
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (
+      !formData.title ||
+      !formData.time ||
+      !formData.servings ||
+      !formData.protein ||
+      !formData.privacy ||
+      !instructions ||
+      !ingredients ||
+      !formData.contains ||
+      !formData.carb ||
+      !formData.calories ||
+      !imageFile
+    ) {
+      alert("Please fill out all fields.");
+      console.log("formdata", formData, instructions, ingredients, imageFile)
+      return false;
+    }
     const cleanedIngredients = ingredients.filter((ing) => ing.trim() !== "");
     const cleanedInstructions = instructions.filter((ing) => ing.trim() !== "");
-    console.log("INGREDIENT ARRAY:", cleanedIngredients, cleanedInstructions);
+    const fixedArray: TRecipe = {
+      ...formData,
+      instructions: cleanedInstructions,
+      ingredients: cleanedIngredients,
+      userId: userId
+    };
+
+    createRecipe({object: fixedArray, imageFile});
   };
 
   return (
@@ -64,6 +128,7 @@ export default function CreateNewRecipePage() {
               <div className="w-full flex gap-10 grid grid-cols-1 lg:grid-cols-2">
                 <div>
                   <InputTextField
+                    onChange={handleChange}
                     inputName="title"
                     label="Recipe Title"
                     placeholder="Recipe Title"
@@ -72,6 +137,7 @@ export default function CreateNewRecipePage() {
                 </div>
                 <div>
                   <InputNumberField
+                    onChange={handleChange}
                     inputName="time"
                     label="Time Required"
                     placeholder="Minutes Required"
@@ -79,6 +145,7 @@ export default function CreateNewRecipePage() {
                 </div>
                 <div>
                   <InputNumberField
+                    onChange={handleChange}
                     inputName="servings"
                     label="Servings"
                     placeholder="Servings"
@@ -90,12 +157,21 @@ export default function CreateNewRecipePage() {
               <h3 className="mt-5 font-semibold text-2xl">Image</h3>
               <div className="flex items-center gap-5 grid grid-cols-1 lg:grid-cols-2">
                 <div className="mt-5">
-                  <InputImageField inputName="image" label="Image" />
+                  <InputImageField
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files[0]) {
+                        setImageFile(e.target.files[0]);
+                      }
+                    }}
+                    inputName="image"
+                    label="Image"
+                  />
                 </div>
                 <div className="flex flex-col item-center justify-center gap-2 mt-5">
-                  <label htmlFor="private">Privacy:</label>
+                  <label htmlFor="privacy">Privacy:</label>
                   <select
-                    name="private"
+                    onChange={handleChange}
+                    name="privacy"
                     className="w-full border-1 border-gray-300 rounded-sm py-2 px-2"
                   >
                     <option value="private">Private</option>
@@ -109,6 +185,7 @@ export default function CreateNewRecipePage() {
               <div className="flex gap-5 mt-5 grid grid-cols-1 lg:grid-cols-2">
                 <div>
                   <InputNumberField
+                    onChange={handleChange}
                     inputName="calories"
                     label="Calories"
                     placeholder="Calories"
@@ -116,6 +193,7 @@ export default function CreateNewRecipePage() {
                 </div>
                 <div>
                   <InputNumberField
+                    onChange={handleChange}
                     inputName="protein"
                     label="Protein"
                     placeholder="Protein"
@@ -123,6 +201,7 @@ export default function CreateNewRecipePage() {
                 </div>
                 <div>
                   <InputTextField
+                    onChange={handleChange}
                     inputName="carb"
                     label="Carb"
                     placeholder="Carb"
@@ -131,6 +210,7 @@ export default function CreateNewRecipePage() {
                 </div>
                 <div>
                   <InputTextField
+                    onChange={handleChange}
                     inputName="contains"
                     label="Contains"
                     placeholder="Contains"

@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components";
 import { lazy } from "react";
 import ScrollToTop from "./components/ScrollToTop";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const LoginPage = lazy(() => import("./pages/auth/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/auth/RegisterPage"));
@@ -21,9 +22,9 @@ function App() {
       <Routes>
         <Route path="/" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route element={<Layout />}>
+        <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
           <Route path="/my-recipe" element={<MyRecipePage />} />
-          <Route path="/my-recipe/dusan" element={<RecipePage />} />
+          <Route path="/my-recipe/:id" element={<RecipePage />} />
           <Route path="/create-new-recipe" element={<CreateNewRecipePage />} />
           <Route path="/explore-recipes" element={<SharedRecipePage />} />
         </Route>

@@ -32,7 +32,7 @@ const Layout = () => {
           <Link
             to="/my-recipe"
             className={`py-2 rounded-lg cursor-pointer select-none ${
-              location.pathname.includes("/my-recipe") ? "bg-green-700" : ""
+              location.pathname === ("/my-recipe") ? "bg-green-700" : ""
             }`}
             onClick={() => {
               setIsOpen(false);
@@ -81,7 +81,7 @@ const Layout = () => {
           <Link
             to="/my-recipe"
             className={`py-2 rounded-lg cursor-pointer select-none ${
-              location.pathname.includes("/my-recipe") ? "bg-green-700" : ""
+              location.pathname === ("/my-recipe") ? "bg-green-700" : ""
             }`}
           >
             My Recipes
@@ -108,7 +108,7 @@ const Layout = () => {
         </div>
       </div>
       <div
-        className="p-6 overflow-x-hidden bg-green-50 bg-opacity-10"
+        className="p-6 overflow-x-hidden"
       >
         <Outlet />
       </div>

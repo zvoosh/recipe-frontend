@@ -1,8 +1,42 @@
 import { Link, useLocation } from "react-router-dom";
 import { AuthCard, InputPasswordField, InputTextField } from "../../components";
+import { useRegisterUserMutation } from "../../api/query";
+import { useState } from "react";
+
+interface RegisterFormData {
+  fullName: string;
+  username: string;
+  loginSecret: string;
+}
 
 export default function Register() {
+  const [formData, setFormData] = useState<RegisterFormData>({
+    username: "",
+    loginSecret: "",
+    fullName: "",
+  });
   const location = useLocation();
+
+  const { mutate: register } = useRegisterUserMutation();
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!formData.fullName || !formData.username || !formData.loginSecret) {
+      alert("Please fill out all fields.");
+      return false;
+    }
+    register(formData);
+  };
 
   return (
     <div className="w-full h-full">
@@ -37,13 +71,12 @@ export default function Register() {
             <div className="w-full">
               <form
                 action="post"
-                onSubmit={(e) => {
-                  console.log(e);
-                }}
-                className="flex flex-col gap-5"
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-5 w-full"
               >
-                <div className="w-full ">
+                <div className="w-full">
                   <InputTextField
+                    onChange={handleChange}
                     inputName="username"
                     label="Username"
                     placeholder="Username"
@@ -52,14 +85,16 @@ export default function Register() {
                 </div>
                 <div className="w-full">
                   <InputPasswordField
+                    onChange={handleChange}
                     inputName="loginSecret"
                     label="Password"
                     placeholder="Password"
                     id="userLoginPass"
                   />
                 </div>
-                <div className="w-full ">
+                <div className="w-full">
                   <InputTextField
+                    onChange={handleChange}
                     inputName="fullName"
                     label="Full name"
                     placeholder="Full name"
