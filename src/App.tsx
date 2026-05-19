@@ -9,10 +9,10 @@ const RegisterPage = lazy(() => import("./pages/auth/RegisterPage"));
 const MyRecipePage = lazy(() => import("./pages/myRecipes/MyRecipePage"));
 const RecipePage = lazy(() => import("./pages/myRecipes/RecipePage"));
 const CreateNewRecipePage = lazy(
-  () => import("./pages/createNewRecipe/CreateNewRecipePage")
+  () => import("./pages/createNewRecipe/CreateNewRecipePage"),
 );
 const SharedRecipePage = lazy(
-  () => import("./pages/sharedRecipes/SharedRecipePage")
+  () => import("./pages/sharedRecipes/SharedRecipePage"),
 );
 
 function App() {
@@ -22,7 +22,13 @@ function App() {
       <Routes>
         <Route path="/" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+        <Route
+          element={
+            <ProtectedRoute>
+              <Layout />
+            </ProtectedRoute>
+          }
+        >
           <Route path="/my-recipe" element={<MyRecipePage />} />
           <Route path="/my-recipe/:id" element={<RecipePage />} />
           <Route path="/create-new-recipe" element={<CreateNewRecipePage />} />

@@ -1,5 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
-import { AuthCard, InputPasswordField, InputTextField } from "../../components";
+import {
+  AuthCard,
+  CustomButton,
+  InputPasswordField,
+  InputTextField,
+} from "../../components";
 import { useEffect, useState } from "react";
 import { useLoginUserMutation } from "../../api/query";
 
@@ -17,12 +22,12 @@ export default function Login() {
 
   const { mutate: login } = useLoginUserMutation();
 
-  useEffect(()=>{
+  useEffect(() => {
     sessionStorage.clear();
-  },[])
+  }, []);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -94,12 +99,7 @@ export default function Login() {
                   />
                 </div>
                 <div className="flex justify-end">
-                  <button
-                    type="submit"
-                    className="px-3 py-1 border-none bg-blue-500 rounded-md text-white"
-                  >
-                    Login
-                  </button>
+                  <CustomButton text="Login" type="submit" />
                 </div>
               </form>
             </div>

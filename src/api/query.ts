@@ -56,7 +56,7 @@ export const useRecipesQuery = () => {
   });
 };
 
-export const useRecipeByIdQuery = (id:string) => {
+export const useRecipeByIdQuery = (id: string) => {
   return useQuery({
     queryKey: [`recipe-${id}`],
     queryFn: async () => {

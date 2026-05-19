@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  CustomButton,
   InputImageField,
   InputNumberField,
   InputTextField,
@@ -80,7 +81,7 @@ export default function CreateNewRecipePage() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -118,16 +119,18 @@ export default function CreateNewRecipePage() {
     };
 
     createRecipe({ object: fixedArray, imageFile });
-    
-    navigate('/my-recipe')
+
+    navigate("/my-recipe");
   };
 
   return (
-    <div className="w-full h-full">
-      <h2 className="text-2xl text-center font-semibold">Create new Recipe</h2>
+    <div className="p-4" id="creating-recipe">
+      <h2 className="text-2xl text-center font-semibold 2xl:mt-5">
+        Create new Recipe
+      </h2>
       <div className="w-full h-full flex justify-center">
         <form onSubmit={handleSubmit}>
-          <div className="px-10 h-fit w-[300px] md:w-[500px] lg:w-[700px]">
+          <div className="h-fit max-w-screen w-full  pb-10">
             <div className="mt-10">
               <h3 className="mt-5 font-semibold text-2xl mb-5">Basic Info</h3>
               <div className="w-full flex gap-10 grid grid-cols-1 lg:grid-cols-2">
@@ -246,22 +249,18 @@ export default function CreateNewRecipePage() {
                       />
                     ))}
                   </div>
-                  <div className="flex flex-col items-end">
-                    <button
-                      type="button"
+                  <div className="flex flex-col items-end pt-5 gap-5">
+                    <CustomButton
                       onClick={handleAddIngredient}
-                      className="px-3 py-2 bg-green-600 text-white rounded-md mt-5 cursor-pointer select-none"
-                    >
-                      Add another ingredient
-                    </button>
-                    <button
-                      disabled={ingredients.length === 1}
-                      type="button"
+                      text="Add another ingredient"
+                      color="bg-green-600"
+                    />
+                    <CustomButton
                       onClick={handleDeleteIngredient}
-                      className="px-3 py-2 bg-green-600 text-white rounded-md mt-5 cursor-pointer select-none disabled:bg-gray-500 disabled:cursor-not-allowed"
-                    >
-                      Delete ingredient
-                    </button>
+                      text="Delete ingredient"
+                      color="bg-red-600"
+                      disabled={ingredients.length === 1}
+                    />
                   </div>
                 </div>
                 <div className="mt-5">
@@ -280,33 +279,24 @@ export default function CreateNewRecipePage() {
                       />
                     ))}
                   </div>
-                  <div className="flex flex-col items-end">
-                    <button
-                      type="button"
+                  <div className="flex flex-col items-end pt-5 gap-5">
+                    <CustomButton
                       onClick={handleAddInstruction}
-                      className="px-3 py-2 bg-green-600 text-white rounded-md mt-5 cursor-pointer select-none"
-                    >
-                      Add another instruction
-                    </button>
-                    <button
-                      disabled={instructions.length === 1}
-                      type="button"
+                      text="Add another instruction"
+                      color="bg-green-600"
+                    />
+                    <CustomButton
                       onClick={handleDeleteInstruction}
-                      className="px-3 py-2 bg-green-600 text-white rounded-md mt-5 cursor-pointer select-none disabled:bg-gray-500 disabled:cursor-not-allowed"
-                    >
-                      Delete instruction
-                    </button>
+                      text="Delete instruction"
+                      color="bg-red-600"
+                      disabled={instructions.length === 1}
+                    />
                   </div>
                 </div>
               </div>
             </div>
-            <div className="flex justify-end">
-              <button
-                type="submit"
-                className="px-3 py-2 mb-5 bg-green-600 text-white rounded-md mt-5 cursor-pointer select-none"
-              >
-                Create
-              </button>
+            <div className="flex justify-end pt-5">
+              <CustomButton type="submit" text="Create" color="bg-green-600" />
             </div>
           </div>
         </form>

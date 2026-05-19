@@ -53,7 +53,7 @@ export default function SharedRecipePage() {
       <div
         className="
   grid w-full gap-7 
-  place-content-center xl:place-content-start grid-cols-[repeat(auto-fit,minmax(200px,max-content))]
+  place-content-center xl:place-content-start grid-cols-[repeat(auto-fit,minmax(250px,max-content))]
 "
       >
         {filteredData &&
@@ -61,7 +61,7 @@ export default function SharedRecipePage() {
             if (item.privacy === "public") {
               return (
                 <RecipeCard key={item.id} to={`/my-recipe/${item.id}`}>
-                  <div className="relative bg-gray-300 rounded-xl w-[200px] h-[175px] group">
+                  <div className="relative bg-gray-300 rounded-xl w-full h-[225px] group">
                     <img
                       src={item.imageUrl}
                       className="w-full h-full object-cover rounded-xl"
